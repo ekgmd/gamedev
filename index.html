@@ -1,1 +1,100 @@
-<!doctype html><html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Helix 3D</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#26536a,#081421 75%);color:#fff;font-family:Arial,sans-serif;display:grid;place-items:center;padding:24px}.helix{text-align:center;display:flex;flex-direction:column;align-items:center;width:min(100%,720px);padding:45px 20px}.tag{color:#69f3e5;letter-spacing:3px;font:bold 13px monospace}.helix h1{font-size:clamp(36px,7vw,70px);color:#e2fbff;letter-spacing:3px;text-shadow:0 0 25px #12d9ff;margin:16px 0}.desc{line-height:1.8;color:#d1d4e7;font-size:18px}.bar{width:min(340px,90%);border:3px solid white;padding:3px;height:25px;margin:25px}.fill{height:100%;width:70%;background:repeating-linear-gradient(90deg,#4db5ff 0 18px,#225aab 18px 22px);animation:load 3s steps(6) infinite alternate}@keyframes load{from{width:30%}to{width:85%}}.status{font:bold 14px monospace;letter-spacing:2px;color:#9bd5ff}.download{margin-top:28px;border:2px solid #fff;background:#087caa;color:#fff;padding:16px 26px;font:bold 16px monospace;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 0 18px #12d9ff55}.download:hover{background:#0b9dd0}.download:focus-visible{outline:3px solid #ffe45b;outline-offset:3px}.hint{font:12px monospace;color:#b8cbd6;margin-top:18px}@media(prefers-reduced-motion:reduce){.fill{animation:none}}</style></head><body><main class="helix"><div class="tag">3D SCI-FI ADVENTURE</div><h1>PROJECT HELIX<br>3D</h1><p class="desc">A mysterious world awaits.<br>A cinematic 3D experience.</p><div class="bar" aria-label="Decorative loading animation"><div class="fill"></div></div><div class="status">UNDER CONSTRUCTION</div><a class="download" href="https://1drv.ms/u/c/e48c9789b3726519/IQCKhJ6vINOVRoh3UP-VlYN6AVXWQ71t2yHEG79owDhhCJ8?e=n0rWwN" target="_blank" rel="noopener noreferrer">↓ DOWNLOAD GAME</a><p class="hint">Windows · Project Helix 3D</p></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+
+<style type="text/css">
+  h1 {
+	  font-family: Arial, Helvetica, sans-serif;
+	  color: #F00;
+	  font-size: x-large;
+  }
+  p {
+	  font-family: Arial, Helvetica, sans-serif;
+	  color: #000;
+	  font-size: small;
+  }
+  body {
+	  background-color: #FFF;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+  }
+  #bloctxt {
+	  border-left-width: 5px;
+	  border-left-style: solid;
+	  border-left-color: #F00;
+	  padding-left: 10px;
+	  position: absolute;
+	  left: 50%%;
+	  width: 600px;
+	  margin-left: -260px
+  }
+</style>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+  <!-- Enables full-screen on iOS devices -->
+  <meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, target-densitydpi=device-dpi" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="HandheldFriendly" content="true" />
+
+  <title>Clickteam Fusion Developer 2.5+ HTML5 Runtime</title>
+
+	<script>
+	   	// Detection of old browsers that do not support the canvas element
+		// Falls back to a default page
+	    if (!document.createElement("canvas").getContext)
+	    {
+			window.open("http://www.clickteam.com/html5-fallback", "_self");
+		}
+	</script>
+
+
+  	<!-- EXTRASOURCES -->
+    <!-- Loads the Javascript code...-->
+    <script src="src/Runtime.js"></script>
+
+    <script>
+
+	// Detection of when the html file is ran locally.
+	// You can remove this code for the final version
+	if (window.location.protocol == "file:")
+	{
+		document.write('<div id="bloctxt">');
+		document.write('<h1>The application cannot be run...</h1>');
+		document.write('<p>HTML browsers do not allow you to launch data files directly from the file system.<br>');
+		document.write('A drag & drop of the html file on a web-browser window will not work, on any machine.<br>');
+		document.write('Please use the Build & Run option (it opens a local web server) to run your application,<br>')
+		document.write('or upload your application folder to a remote web-server, and start it from there...</p>');
+		document.write('</div>');
+		throw new error("Cannot run application");
+	}
+
+  </script>
+</head>
+
+<body>
+
+<div style="display: inline-block; -webkit-user-select: none; text-align: left;">
+    <canvas id="MMFCanvas" width="1280" height="720">
+    	Your browser does not support Canvas.
+    </canvas>
+</div>
+
+
+    <script>
+        // RUNTIMESTART
+        // This is where the HTML5 runtime is actually started
+        window.addEventListener("load", windowLoaded, false);
+        function windowLoaded()
+        {
+            // Calls the runtime
+            // First parameter : name of the canvas element
+            // Second parameter : path to the cch file. Images and sounds must lay beside this file
+            new Runtime("MMFCanvas", "resources/gamedev.cch");
+        }
+        // RUNTIMESTARTEND
+    </script>
+
+</body>
+</html>
