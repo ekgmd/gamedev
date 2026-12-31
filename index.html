@@ -2,12 +2,18 @@
 <html lang="el">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
 
     <title>PROJECT HELIX | Retro 2D</title>
 
     <style>
+
         /* =====================================
            GENERAL SETTINGS
         ===================================== */
@@ -23,13 +29,22 @@
         body {
             margin: 0;
             min-height: 100vh;
+
             background: #090b18;
             color: #d9faff;
+
             font-family: Consolas, "Courier New", monospace;
 
             background-image:
-                linear-gradient(#12203a55 1px, transparent 1px),
-                linear-gradient(90deg, #12203a55 1px, transparent 1px);
+                linear-gradient(
+                    #12203a55 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    #12203a55 1px,
+                    transparent 1px
+                );
 
             background-size: 32px 32px;
         }
@@ -40,6 +55,7 @@
             padding: 24px;
         }
 
+
         /* =====================================
            HEADER
         ===================================== */
@@ -49,14 +65,17 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
+
             gap: 15px;
             padding-bottom: 18px;
+
             border-bottom: 2px solid #36f5de;
         }
 
         .brand {
             font-size: clamp(24px, 5vw, 43px);
             font-weight: bold;
+
             color: #54ffe2;
             text-shadow: 3px 3px #b82bff;
         }
@@ -71,6 +90,7 @@
             color: white;
         }
 
+
         /* =====================================
            HERO SECTION
         ===================================== */
@@ -78,10 +98,13 @@
         .hero {
             position: relative;
             overflow: hidden;
+
             margin-top: 50px;
             padding: clamp(20px, 5vw, 55px);
+
             border: 2px solid #45e4ff;
             background: #10152b;
+
             box-shadow: 9px 9px 0 #742c9e;
         }
 
@@ -93,7 +116,9 @@
         h1 {
             font-size: clamp(38px, 8vw, 84px);
             line-height: 1;
+
             margin: 18px 0;
+
             color: white;
             text-shadow: 5px 5px #743ac4;
         }
@@ -107,15 +132,19 @@
             color: #c4d6e4;
         }
 
+
         /* =====================================
            PIXEL GRAPHICS
         ===================================== */
 
         .pixel {
             display: grid;
+
             grid-template-columns: repeat(13, 1fr);
+
             max-width: 390px;
             aspect-ratio: 13 / 6;
+
             gap: 2px;
             margin: 20px 0;
         }
@@ -134,44 +163,43 @@
             box-shadow: 0 0 8px #df63fa;
         }
 
+
         /* =====================================
-           BUTTONS
+           DOWNLOAD BUTTON
         ===================================== */
 
         .buttons {
             display: flex;
             flex-wrap: wrap;
+
             gap: 14px;
             margin-top: 30px;
         }
 
-        button,
         .btn {
+            display: inline-block;
+
             background: #4bffda;
             color: #061324;
-            border: 0;
+
             padding: 15px 22px;
+
             font: 700 15px Consolas, monospace;
+
             text-decoration: none;
-            cursor: pointer;
+
             box-shadow: 4px 4px 0 #b64af0;
         }
 
-        button:hover,
         .btn:hover {
             transform: translateY(-2px);
         }
 
-        button:focus-visible,
-        .btn:focus-visible,
         a:focus-visible {
             outline: 3px solid white;
             outline-offset: 4px;
         }
 
-        .secondary {
-            background: #df85ff;
-        }
 
         /* =====================================
            INFORMATION CARDS
@@ -179,7 +207,10 @@
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+
             gap: 18px;
             margin: 38px 0;
         }
@@ -187,12 +218,14 @@
         .card {
             border: 1px solid #445a80;
             background: #10162c;
+
             padding: 22px;
         }
 
         .card strong {
             color: #ffcc70;
         }
+
 
         /* =====================================
            CRT SCANLINES
@@ -201,6 +234,7 @@
         .scan {
             position: absolute;
             inset: 0;
+
             pointer-events: none;
 
             background: repeating-linear-gradient(
@@ -209,13 +243,16 @@
             );
         }
 
+
         /* =====================================
            FOOTER
         ===================================== */
 
         footer {
             border-top: 1px solid #40537d;
+
             padding: 22px 0;
+
             color: #8395b7;
             font-size: 13px;
         }
@@ -225,11 +262,13 @@
             font-size: 13px;
         }
 
+
         /* =====================================
            MOBILE RESPONSIVE
         ===================================== */
 
         @media (max-width: 600px) {
+
             nav a {
                 margin: 0 14px 0 0;
             }
@@ -237,9 +276,13 @@
             .hero {
                 margin-top: 25px;
             }
+
         }
+
     </style>
+
 </head>
+
 
 <body>
 
@@ -256,17 +299,30 @@
             </div>
 
             <nav>
-                <a href="#about">ABOUT</a>
-                <a href="gamedev.zip" download>DOWNLOAD</a>
+
+                <a href="#about">
+                    ABOUT
+                </a>
+
+                <a
+                    href="gamedev.zip"
+                    download
+                >
+                    DOWNLOAD
+                </a>
+
             </nav>
 
         </header>
+
 
         <!-- =====================================
              MAIN CONTENT
         ===================================== -->
 
         <main>
+
+            <!-- HERO SECTION -->
 
             <section class="hero">
 
@@ -282,12 +338,17 @@
                 </h1>
 
                 <p>
-                    Ένα νέο 2D retro project φτιαγμένο
-                    με Clickteam Fusion 2.5+ Developer.
+                    Ένα νέο 2D retro project
+                    φτιαγμένο με
+                    Clickteam Fusion 2.5+ Developer.
+
                     <br>
-                    Pixel αισθητική. Neon ατμόσφαιρα.
+
+                    Pixel αισθητική.
+                    Neon ατμόσφαιρα.
                     Μια νέα περιπέτεια ξεκινά.
                 </p>
+
 
                 <!-- PIXEL GRAPHICS -->
 
@@ -297,9 +358,13 @@
                     aria-hidden="true"
                 ></div>
 
-                <!-- DOWNLOAD AND MUSIC BUTTONS -->
 
-                <div class="buttons" id="download">
+                <!-- DOWNLOAD BUTTON -->
+
+                <div
+                    class="buttons"
+                    id="download"
+                >
 
                     <a
                         class="btn"
@@ -309,38 +374,36 @@
                         ⬇ DOWNLOAD GAME
                     </a>
 
-                    <button
-                        class="secondary"
-                        id="music"
-                        type="button"
-                        aria-pressed="false"
-                    >
-                        ♫ MUSIC: OFF
-                    </button>
-
                 </div>
 
-                <p
-                    class="notice"
-                    id="status"
-                    role="status"
-                >
-                    Κατέβασε το PROJECT HELIX!
+
+                <!-- STATUS MESSAGE -->
+
+                <p class="notice">
+                    Κατέβασε το PROJECT HELIX! v.02 σε Zip
                 </p>
 
             </section>
+
 
             <!-- =====================================
                  ABOUT SECTION
             ===================================== -->
 
-            <section id="about" class="cards">
+            <section
+                id="about"
+                class="cards"
+            >
 
                 <div class="card">
 
-                    <strong>01 / ENGINE</strong>
+                    <strong>
+                        01 / ENGINE
+                    </strong>
 
-                    <h2>CLICKTEAM FUSION</h2>
+                    <h2>
+                        CLICKTEAM FUSION
+                    </h2>
 
                     <p>
                         Δημιουργημένο με
@@ -349,11 +412,16 @@
 
                 </div>
 
+
                 <div class="card">
 
-                    <strong>02 / STYLE</strong>
+                    <strong>
+                        02 / STYLE
+                    </strong>
 
-                    <h2>PIXEL WORLD</h2>
+                    <h2>
+                        PIXEL WORLD
+                    </h2>
 
                     <p>
                         Ρετρό 2D ατμόσφαιρα
@@ -362,11 +430,16 @@
 
                 </div>
 
+
                 <div class="card">
 
-                    <strong>03 / STATUS</strong>
+                    <strong>
+                        03 / STATUS
+                    </strong>
 
-                    <h2>COMING SOON</h2>
+                    <h2>
+                        COMING SOON
+                    </h2>
 
                     <p>
                         Η ανάπτυξη συνεχίζεται.
@@ -379,6 +452,7 @@
 
         </main>
 
+
         <!-- =====================================
              FOOTER
         ===================================== -->
@@ -390,309 +464,61 @@
 
     </div>
 
+
     <!-- =====================================
          JAVASCRIPT
     ===================================== -->
 
     <script>
+
         (() => {
 
             // =====================================
             // PIXEL GRAPHICS
             // =====================================
 
-            const grid = document.getElementById("pixel");
+            const grid =
+                document.getElementById("pixel");
 
             for (let y = 0; y < 6; y++) {
 
                 for (let x = 0; x < 13; x++) {
 
-                    const pixel = document.createElement("span");
+                    const pixel =
+                        document.createElement("span");
 
                     if (
                         (x + y) % 5 === 0 ||
-                        ((x === 3 || x === 9) && y > 0 && y < 5)
+                        (
+                            (x === 3 || x === 9) &&
+                            y > 0 &&
+                            y < 5
+                        )
                     ) {
+
                         pixel.className = "on";
+
                     }
 
-                    if ((x === 5 || x === 7) && y === 2) {
+                    if (
+                        (x === 5 || x === 7) &&
+                        y === 2
+                    ) {
+
                         pixel.className = "pink";
+
                     }
 
                     grid.appendChild(pixel);
+
                 }
+
             }
-
-            // =====================================
-            // RETRO MUSIC SETTINGS
-            // =====================================
-
-            const musicButton = document.getElementById("music");
-
-            const musicNotes = [
-                220, 330, 440, 330,
-                262, 392, 523, 392,
-                196, 294, 392, 294,
-                247, 370, 494, 370
-            ];
-
-            let audioContext = null;
-            let masterGain = null;
-            let musicTimer = null;
-
-            let musicStep = 0;
-            let musicPlaying = false;
-            let musicStarting = false;
-            let userStoppedMusic = false;
-
-            // =====================================
-            // CREATE AUDIO SYSTEM
-            // =====================================
-
-            function createAudioSystem() {
-
-                if (audioContext) {
-                    return;
-                }
-
-                const AudioContextClass =
-                    window.AudioContext ||
-                    window.webkitAudioContext;
-
-                if (!AudioContextClass) {
-                    throw new Error("Web Audio API not supported");
-                }
-
-                audioContext = new AudioContextClass();
-
-                masterGain = audioContext.createGain();
-                masterGain.gain.value = 0.6;
-
-                masterGain.connect(audioContext.destination);
-            }
-
-            // =====================================
-            // PLAY RETRO NOTE
-            // =====================================
-
-            function playNote(frequency, duration) {
-
-                if (!audioContext || !musicPlaying) {
-                    return;
-                }
-
-                const oscillator = audioContext.createOscillator();
-                const volume = audioContext.createGain();
-
-                const now = audioContext.currentTime;
-
-                oscillator.type = "square";
-                oscillator.frequency.value = frequency;
-
-                volume.gain.setValueAtTime(0.0001, now);
-
-                volume.gain.exponentialRampToValueAtTime(
-                    0.035,
-                    now + 0.015
-                );
-
-                volume.gain.exponentialRampToValueAtTime(
-                    0.0001,
-                    now + duration
-                );
-
-                oscillator.connect(volume);
-                volume.connect(masterGain);
-
-                oscillator.start(now);
-                oscillator.stop(now + duration + 0.02);
-
-                oscillator.onended = () => {
-                    oscillator.disconnect();
-                    volume.disconnect();
-                };
-            }
-
-            // =====================================
-            // PLAY NEXT NOTE
-            // =====================================
-
-            function playNextNote() {
-
-                if (!musicPlaying) {
-                    return;
-                }
-
-                const frequency =
-                    musicNotes[musicStep % musicNotes.length];
-
-                playNote(frequency, 0.17);
-
-                musicStep++;
-            }
-
-            // =====================================
-            // UPDATE BUTTON
-            // =====================================
-
-            function updateMusicButton() {
-
-                musicButton.textContent =
-                    musicPlaying ? "♫ MUSIC: ON" : "♫ MUSIC: OFF";
-
-                musicButton.setAttribute(
-                    "aria-pressed",
-                    musicPlaying ? "true" : "false"
-                );
-            }
-
-            // =====================================
-            // START MUSIC
-            // =====================================
-
-            async function startMusic() {
-
-                if (musicPlaying || musicStarting) {
-                    return;
-                }
-
-                musicStarting = true;
-
-                try {
-
-                    createAudioSystem();
-
-                    await audioContext.resume();
-
-                    if (userStoppedMusic) {
-                        return;
-                    }
-
-                    if (audioContext.state !== "running") {
-                        return;
-                    }
-
-                    musicPlaying = true;
-
-                    // Restore volume after OFF
-                    masterGain.gain.setValueAtTime(
-                        0.6,
-                        audioContext.currentTime
-                    );
-
-                    if (musicTimer !== null) {
-                        clearInterval(musicTimer);
-                    }
-
-                    playNextNote();
-
-                    musicTimer = setInterval(
-                        playNextNote,
-                        210
-                    );
-
-                    updateMusicButton();
-
-                } catch (error) {
-
-                    console.error("Music error:", error);
-
-                } finally {
-
-                    musicStarting = false;
-                }
-            }
-
-            // =====================================
-            // STOP MUSIC
-            // =====================================
-
-            function stopMusic() {
-
-                userStoppedMusic = true;
-                musicPlaying = false;
-
-                if (musicTimer !== null) {
-                    clearInterval(musicTimer);
-                    musicTimer = null;
-                }
-
-                if (masterGain && audioContext) {
-
-                    const now = audioContext.currentTime;
-
-                    masterGain.gain.cancelScheduledValues(now);
-                    masterGain.gain.setValueAtTime(0, now);
-                }
-
-                updateMusicButton();
-            }
-
-            // =====================================
-            // MUSIC BUTTON
-            // =====================================
-
-            musicButton.addEventListener("click", async () => {
-
-                if (musicPlaying || musicStarting) {
-
-                    stopMusic();
-
-                } else {
-
-                    userStoppedMusic = false;
-                    await startMusic();
-                }
-            });
-
-            // =====================================
-            // AUTOMATIC MUSIC START
-            // =====================================
-
-            window.addEventListener("load", () => {
-
-                startMusic();
-            });
-
-            // =====================================
-            // AUTOPLAY FALLBACK
-            // =====================================
-
-            function unlockAudio() {
-
-                if (userStoppedMusic || musicPlaying) {
-                    return;
-                }
-
-                startMusic();
-            }
-
-            document.addEventListener("pointerdown", (event) => {
-
-                if (!musicButton.contains(event.target)) {
-                    unlockAudio();
-                }
-            });
-
-            document.addEventListener("keydown", (event) => {
-
-                if (!musicButton.contains(event.target)) {
-                    unlockAudio();
-                }
-            });
-
-            // =====================================
-            // PAGE EXIT
-            // =====================================
-
-            window.addEventListener("pagehide", () => {
-
-                stopMusic();
-            });
 
         })();
+
     </script>
 
 </body>
+
 </html>
