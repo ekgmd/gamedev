@@ -1,100 +1,840 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 
-<style type="text/css">
-  h1 {
-	  font-family: Arial, Helvetica, sans-serif;
-	  color: #F00;
-	  font-size: x-large;
-  }
-  p {
-	  font-family: Arial, Helvetica, sans-serif;
-	  color: #000;
-	  font-size: small;
-  }
-  body {
-	  background-color: #FFF;
-      text-align: center;
-      margin: 0;
-      padding: 0;
-  }
-  #bloctxt {
-	  border-left-width: 5px;
-	  border-left-style: solid;
-	  border-left-color: #F00;
-	  padding-left: 10px;
-	  position: absolute;
-	  left: 50%%;
-	  width: 600px;
-	  margin-left: -260px
-  }
-</style>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta charset="UTF-8">
 
-  <!-- Enables full-screen on iOS devices -->
-  <meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, target-densitydpi=device-dpi" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <meta name="HandheldFriendly" content="true" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
 
-  <title>Clickteam Fusion Developer 2.5+ HTML5 Runtime</title>
+    <meta
+        name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure"
+        content="Made with AI"
+    >
 
-	<script>
-	   	// Detection of old browsers that do not support the canvas element
-		// Falls back to a default page
-	    if (!document.createElement("canvas").getContext)
-	    {
-			window.open("http://www.clickteam.com/html5-fallback", "_self");
-		}
-	</script>
+    <title>PROJECT HELIX | Retro 2D</title>
+
+    <style>
+
+        /* =====================================
+           GENERAL SETTINGS
+        ===================================== */
+
+        :root {
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            background: #090b18;
+            color: #d9faff;
+
+            font-family: Consolas, 'Courier New', monospace;
+
+            background-image:
+                linear-gradient(
+                    #12203a55 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    #12203a55 1px,
+                    transparent 1px
+                );
+
+            background-size: 32px 32px;
+        }
+
+        .wrap {
+            max-width: 1000px;
+            margin: auto;
+            padding: 24px;
+        }
 
 
-  	<!-- EXTRASOURCES -->
-    <!-- Loads the Javascript code...-->
-    <script src="src/Runtime.js"></script>
+        /* =====================================
+           HEADER
+        ===================================== */
 
-    <script>
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
 
-	// Detection of when the html file is ran locally.
-	// You can remove this code for the final version
-	if (window.location.protocol == "file:")
-	{
-		document.write('<div id="bloctxt">');
-		document.write('<h1>The application cannot be run...</h1>');
-		document.write('<p>HTML browsers do not allow you to launch data files directly from the file system.<br>');
-		document.write('A drag & drop of the html file on a web-browser window will not work, on any machine.<br>');
-		document.write('Please use the Build & Run option (it opens a local web server) to run your application,<br>')
-		document.write('or upload your application folder to a remote web-server, and start it from there...</p>');
-		document.write('</div>');
-		throw new error("Cannot run application");
-	}
+            border-bottom: 2px solid #36f5de;
+            padding-bottom: 18px;
+        }
 
-  </script>
+        .brand {
+            font-size: clamp(24px, 5vw, 43px);
+            font-weight: bold;
+
+            color: #54ffe2;
+            text-shadow: 3px 3px #b82bff;
+        }
+
+        nav a {
+            color: #f4a8ff;
+            margin-left: 18px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+
+        /* =====================================
+           HERO SECTION
+        ===================================== */
+
+        .hero {
+            margin-top: 50px;
+
+            border: 2px solid #45e4ff;
+
+            padding: clamp(20px, 5vw, 55px);
+
+            background: #10152b;
+
+            box-shadow: 9px 9px 0 #742c9e;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tag {
+            color: #ffca5b;
+            letter-spacing: 3px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 8vw, 84px);
+            line-height: 1;
+
+            margin: 18px 0;
+
+            color: #ffffff;
+            text-shadow: 5px 5px #743ac4;
+        }
+
+        h2 {
+            color: #51ffe3;
+        }
+
+        p {
+            line-height: 1.7;
+            color: #c4d6e4;
+        }
+
+
+        /* =====================================
+           PIXEL GRAPHICS
+        ===================================== */
+
+        .pixel {
+            margin: 20px 0;
+
+            display: grid;
+            grid-template-columns: repeat(13, 1fr);
+
+            max-width: 390px;
+            aspect-ratio: 13 / 6;
+
+            gap: 2px;
+        }
+
+        .pixel span {
+            background: #172543;
+        }
+
+        .pixel span.on {
+            background: #5ceee0;
+            box-shadow: 0 0 9px #5ceee0;
+        }
+
+        .pixel span.pink {
+            background: #df63fa;
+            box-shadow: 0 0 8px #df63fa;
+        }
+
+
+        /* =====================================
+           BUTTONS
+        ===================================== */
+
+        .buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+
+            margin-top: 30px;
+        }
+
+        button,
+        .btn {
+            background: #4bffda;
+            color: #061324;
+
+            border: 0;
+
+            padding: 15px 22px;
+
+            font: 700 15px Consolas, monospace;
+
+            text-decoration: none;
+            cursor: pointer;
+
+            box-shadow: 4px 4px 0 #b64af0;
+        }
+
+        button:hover,
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        button:focus-visible,
+        .btn:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 4px;
+        }
+
+        .secondary {
+            background: #df85ff;
+        }
+
+
+        /* =====================================
+           INFORMATION CARDS
+        ===================================== */
+
+        .cards {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+
+            gap: 18px;
+            margin: 38px 0;
+        }
+
+        .card {
+            border: 1px solid #445a80;
+            background: #10162c;
+
+            padding: 22px;
+        }
+
+        .card strong {
+            color: #ffcc70;
+        }
+
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        footer {
+            border-top: 1px solid #40537d;
+
+            padding: 22px 0;
+
+            color: #8395b7;
+            font-size: 13px;
+        }
+
+        .notice {
+            color: #ffcc70;
+            font-size: 13px;
+        }
+
+
+        /* =====================================
+           CRT SCANLINES
+        ===================================== */
+
+        .scan {
+            position: absolute;
+            inset: 0;
+
+            pointer-events: none;
+
+            background: repeating-linear-gradient(
+                transparent 0 4px,
+                #0002 5px 6px
+            );
+        }
+
+
+        /* =====================================
+           MOBILE RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            nav a {
+                margin: 0 14px 0 0;
+            }
+
+            .hero {
+                margin-top: 25px;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
-<div style="display: inline-block; -webkit-user-select: none; text-align: left;">
-    <canvas id="MMFCanvas" width="1280" height="720">
-    	Your browser does not support Canvas.
-    </canvas>
-</div>
+    <div class="wrap">
 
+        <!-- =====================================
+             HEADER
+        ====================================== -->
+
+        <header>
+
+            <div class="brand">
+                ◈ HELIX_
+            </div>
+
+            <nav>
+                <a href="#about">ABOUT</a>
+                <a href="gamedev.zip">DOWNLOAD</a>
+            </nav>
+
+        </header>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main>
+
+            <!-- HERO SECTION -->
+
+            <section class="hero">
+
+                <div class="scan"></div>
+
+                <div class="tag">
+                    // 2D RETRO GAME // IN DEVELOPMENT
+                </div>
+
+                <h1>
+                    PROJECT<br>
+                    HELIX
+                </h1>
+
+                <p>
+                    Ένα νέο 2D retro project φτιαγμένο
+                    με Clickteam Fusion 2.5+ Developer.
+
+                    <br>
+
+                    Pixel αισθητική.
+                    Neon ατμόσφαιρα.
+                    Μια νέα περιπέτεια ξεκινά.
+                </p>
+
+
+                <!-- PIXEL GRAPHICS -->
+
+                <div
+                    class="pixel"
+                    id="pixel"
+                    aria-hidden="true"
+                ></div>
+
+
+                <!-- DOWNLOAD AND MUSIC BUTTONS -->
+
+                <div class="buttons" id="download">
+
+                    <a
+                        class="btn"
+                        id="dl"
+                        href="gamedev.zip"
+                    >
+                        ⬇ DOWNLOAD GAME
+                    </a>
+
+                    <button
+                        class="secondary"
+                        id="music"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        ♫ MUSIC: OFF
+                    </button>
+
+                </div>
+
+
+                <!-- STATUS MESSAGE -->
+
+                <p
+                    class="notice"
+                    id="status"
+                    role="status"
+                >
+                    Το αρχείο του παιχνιδιού
+                    δεν έχει προστεθεί ακόμη.
+                </p>
+
+            </section>
+
+
+            <!-- =====================================
+                 ABOUT SECTION
+            ====================================== -->
+
+            <section id="about" class="cards">
+
+                <div class="card">
+
+                    <strong>01 / ENGINE</strong>
+
+                    <h2>CLICKTEAM FUSION</h2>
+
+                    <p>
+                        Δημιουργημένο με
+                        Clickteam Fusion 2.5+ Developer.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <strong>02 / STYLE</strong>
+
+                    <h2>PIXEL WORLD</h2>
+
+                    <p>
+                        Ρετρό 2D ατμόσφαιρα
+                        με neon πινελιές.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <strong>03 / STATUS</strong>
+
+                    <h2>COMING SOON</h2>
+
+                    <p>
+                        Η ανάπτυξη συνεχίζεται.
+                        Μείνε συντονισμένος!
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+        <footer>
+            © PROJECT HELIX
+            • MADE WITH CLICKTEAM FUSION 2.5+
+        </footer>
+
+    </div>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
 
     <script>
-        // RUNTIMESTART
-        // This is where the HTML5 runtime is actually started
-        window.addEventListener("load", windowLoaded, false);
-        function windowLoaded()
-        {
-            // Calls the runtime
-            // First parameter : name of the canvas element
-            // Second parameter : path to the cch file. Images and sounds must lay beside this file
-            new Runtime("MMFCanvas", "resources/gamedev.cch");
-        }
-        // RUNTIMESTARTEND
+
+        (() => {
+
+            // =====================================
+            // PIXEL GRAPHICS
+            // =====================================
+
+            const grid = document.getElementById("pixel");
+
+            for (let y = 0; y < 6; y++) {
+
+                for (let x = 0; x < 13; x++) {
+
+                    const pixel = document.createElement("span");
+
+                    if (
+                        (x + y) % 5 === 0 ||
+                        (
+                            (x === 3 || x === 9) &&
+                            y > 0 &&
+                            y < 5
+                        )
+                    ) {
+                        pixel.className = "on";
+                    }
+
+                    if (
+                        (x === 5 || x === 7) &&
+                        y === 2
+                    ) {
+                        pixel.className = "pink";
+                    }
+
+                    grid.appendChild(pixel);
+
+                }
+
+            }
+
+
+            // =====================================
+            // DOWNLOAD SYSTEM
+            // =====================================
+
+            const downloadButton =
+                document.getElementById("dl");
+
+            const status =
+                document.getElementById("status");
+
+            const gameFile = "ProjectHelix.zip";
+
+            downloadButton.addEventListener(
+                "click",
+                async (event) => {
+
+                    event.preventDefault();
+
+                    status.textContent =
+                        "Για να ενεργοποιήσεις το download, " +
+                        "ανέβασε το ProjectHelix.zip " +
+                        "στον ίδιο φάκελο με αυτή τη σελίδα.";
+
+                    try {
+
+                        const response = await fetch(
+                            gameFile,
+                            {
+                                method: "HEAD"
+                            }
+                        );
+
+                        if (response.ok) {
+
+                            const link =
+                                document.createElement("a");
+
+                            link.href = gameFile;
+                            link.download = gameFile;
+
+                            link.click();
+
+                            status.textContent =
+                                "Η λήψη ξεκίνησε.";
+
+                        }
+
+                    } catch (error) {
+
+                        // Game file not available
+
+                    }
+
+                }
+            );
+
+
+            // =====================================
+            // RETRO MUSIC SYSTEM
+            // =====================================
+
+            let audioContext = null;
+            let musicTimer = null;
+
+            let musicStep = 0;
+            let musicPlaying = false;
+
+            const musicButton =
+                document.getElementById("music");
+
+
+            // =====================================
+            // PLAY RETRO NOTE
+            // =====================================
+
+            function playNote(frequency, duration) {
+
+                if (!audioContext) {
+                    return;
+                }
+
+                const oscillator =
+                    audioContext.createOscillator();
+
+                const volume =
+                    audioContext.createGain();
+
+                oscillator.type = "square";
+
+                oscillator.frequency.value = frequency;
+
+                volume.gain.setValueAtTime(
+                    0.0001,
+                    audioContext.currentTime
+                );
+
+                volume.gain.exponentialRampToValueAtTime(
+                    0.035,
+                    audioContext.currentTime + 0.015
+                );
+
+                volume.gain.exponentialRampToValueAtTime(
+                    0.0001,
+                    audioContext.currentTime + duration
+                );
+
+                oscillator.connect(volume);
+
+                volume.connect(audioContext.destination);
+
+                oscillator.start();
+
+                oscillator.stop(
+                    audioContext.currentTime + duration + 0.02
+                );
+
+            }
+
+
+            // =====================================
+            // MUSIC NOTES
+            // =====================================
+
+            const musicNotes = [
+
+                220,
+                330,
+                440,
+                330,
+
+                262,
+                392,
+                523,
+                392,
+
+                196,
+                294,
+                392,
+                294,
+
+                247,
+                370,
+                494,
+                370
+
+            ];
+
+
+            // =====================================
+            // START MUSIC
+            // =====================================
+
+            async function startMusic() {
+
+                if (musicPlaying) {
+                    return;
+                }
+
+                try {
+
+                    if (!audioContext) {
+
+                        audioContext = new (
+                            window.AudioContext ||
+                            window.webkitAudioContext
+                        )();
+
+                    }
+
+                    await audioContext.resume();
+
+                    if (audioContext.state !== "running") {
+                        return;
+                    }
+
+                    function playNextNote() {
+
+                        const frequency =
+                            musicNotes[
+                                musicStep % musicNotes.length
+                            ];
+
+                        playNote(frequency, 0.17);
+
+                        musicStep++;
+
+                    }
+
+                    playNextNote();
+
+                    musicTimer = setInterval(
+                        playNextNote,
+                        210
+                    );
+
+                    musicPlaying = true;
+
+                    musicButton.textContent =
+                        "♫ MUSIC: ON";
+
+                    musicButton.setAttribute(
+                        "aria-pressed",
+                        "true"
+                    );
+
+                } catch (error) {
+
+                    status.textContent =
+                        "Ο browser δεν υποστηρίζει ήχο.";
+
+                }
+
+            }
+
+
+            // =====================================
+            // STOP MUSIC
+            // =====================================
+
+            function stopMusic() {
+
+                clearInterval(musicTimer);
+
+                musicTimer = null;
+                musicPlaying = false;
+
+                musicButton.textContent =
+                    "♫ MUSIC: OFF";
+
+                musicButton.setAttribute(
+                    "aria-pressed",
+                    "false"
+                );
+
+            }
+
+
+            // =====================================
+            // MUSIC BUTTON
+            // =====================================
+
+            musicButton.addEventListener(
+                "click",
+                async () => {
+
+                    if (musicPlaying) {
+
+                        stopMusic();
+
+                    } else {
+
+                        await startMusic();
+
+                    }
+
+                }
+            );
+
+
+            // =====================================
+            // AUTOMATIC MUSIC START
+            // =====================================
+
+            window.addEventListener(
+                "load",
+                () => {
+
+                    startMusic();
+
+                }
+            );
+
+
+            // =====================================
+            // BROWSER AUTOPLAY FALLBACK
+            // =====================================
+
+            document.addEventListener(
+                "pointerdown",
+                (event) => {
+
+                    if (
+                        !musicPlaying &&
+                        !musicButton.contains(event.target)
+                    ) {
+                        startMusic();
+                    }
+
+                },
+                {
+                    once: true
+                }
+            );
+
+            document.addEventListener(
+                "keydown",
+                () => {
+
+                    if (!musicPlaying) {
+                        startMusic();
+                    }
+
+                },
+                {
+                    once: true
+                }
+            );
+
+
+            // =====================================
+            // PAGE EXIT
+            // =====================================
+
+            window.addEventListener(
+                "pagehide",
+                () => {
+
+                    clearInterval(musicTimer);
+
+                }
+            );
+
+        })();
+
     </script>
 
 </body>
+
 </html>
