@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="el">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>
+        PROJECT HELIX 3D | Sci-Fi Horror Action Adventure
+    </title>
+
+    <style>
+
+        /* =====================================
+           GENERAL SETTINGS
+        ===================================== */
+
+        :root {
+            color-scheme: dark;
+
+            --bg: #070b10;
+            --panel: #111923;
+            --line: #344553;
+            --text: #e8f0f4;
+            --muted: #9cabb7;
+            --accent: #78e5e0;
+            --danger: #d7545d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+
+            background: var(--bg);
+            color: var(--text);
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+        }
+
+        .shell {
+            max-width: 1160px;
+            margin: auto;
+            padding: 0 24px;
+        }
+
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+
+            gap: 20px;
+
+            padding: 26px 0;
+
+            border-bottom: 1px solid #293845;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 800;
+
+            letter-spacing: 3px;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 24px;
+        }
+
+        nav a {
+            text-decoration: none;
+
+            color: #b9c6cf;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            letter-spacing: 2px;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+
+        /* =====================================
+           HERO SECTION
+        ===================================== */
+
+        .hero {
+            position: relative;
+
+            min-height: 620px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 80px 0;
+
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            z-index: -2;
+
+            background:
+                radial-gradient(
+                    ellipse at 80% 40%,
+                    #1d4145 0%,
+                    #101e29 28%,
+                    #070b10 68%
+                );
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            z-index: -1;
+
+            opacity: 0.32;
+
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    transparent 0 119px,
+                    #4e737933 120px 121px
+                ),
+                linear-gradient(
+                    transparent 95%,
+                    #8ac2c31b 100%
+                );
+
+            background-size:
+                auto,
+                100% 80px;
+
+            mask-image:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    #000000
+                );
+        }
+
+        .hero-inner {
+            max-width: 760px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+
+            border-left: 3px solid var(--danger);
+
+            padding-left: 14px;
+
+            color: #e7a3a8;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            letter-spacing: 4px;
+        }
+
+
+        /* =====================================
+           MAIN TITLE
+        ===================================== */
+
+        h1 {
+            font-size: clamp(52px, 9vw, 112px);
+
+            line-height: 0.95;
+
+            letter-spacing: -4px;
+
+            margin: 25px 0;
+
+            font-weight: 900;
+        }
+
+        h1 span {
+            display: block;
+
+            color: var(--accent);
+
+            letter-spacing: 10px;
+
+            font-size: 0.43em;
+
+            margin-top: 18px;
+        }
+
+        .subtitle {
+            max-width: 610px;
+
+            color: #b8c8d1;
+
+            font-size: 18px;
+
+            line-height: 1.75;
+        }
+
+
+        /* =====================================
+           GAME GENRES
+        ===================================== */
+
+        .genres {
+            color: #d0dce1;
+
+            font-size: 12px;
+
+            letter-spacing: 2px;
+
+            margin: 30px 0;
+        }
+
+        .genres b {
+            color: var(--danger);
+
+            padding: 0 10px;
+        }
+
+
+        /* =====================================
+           BUTTONS
+        ===================================== */
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            margin-top: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 18px 27px;
+
+            background: var(--accent);
+            color: #071418;
+
+            font-weight: 800;
+
+            text-decoration: none;
+
+            letter-spacing: 1px;
+
+            border: 1px solid var(--accent);
+
+            transition:
+                background 0.2s,
+                transform 0.2s;
+        }
+
+        .btn:hover {
+            background: #b2ffff;
+
+            transform: translateY(-2px);
+        }
+
+        .btn.ghost {
+            background: transparent;
+
+            color: #e4f3f3;
+
+            border-color: #536873;
+        }
+
+        .btn.ghost:hover {
+            background: #1b2a32;
+        }
+
+        .micro {
+            color: #8499a6;
+
+            font-size: 12px;
+
+            margin-top: 20px;
+        }
+
+
+        /* =====================================
+           CONTENT SECTIONS
+        ===================================== */
+
+        section.content {
+            padding: 75px 0;
+
+            border-top: 1px solid #273641;
+        }
+
+        .section-label {
+            color: var(--danger);
+
+            letter-spacing: 3px;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: clamp(27px, 4vw, 42px);
+
+            margin: 14px 0 24px;
+        }
+
+        .description {
+            max-width: 750px;
+
+            color: var(--muted);
+
+            line-height: 1.9;
+        }
+
+
+        /* =====================================
+           GAME INFORMATION CARDS
+        ===================================== */
+
+        .grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 18px;
+
+            margin-top: 32px;
+        }
+
+        .card {
+            background: var(--panel);
+
+            border: 1px solid var(--line);
+
+            padding: 30px 25px;
+
+            min-height: 170px;
+        }
+
+        .card .number {
+            font-size: 12px;
+
+            color: var(--accent);
+
+            letter-spacing: 3px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+
+            margin: 22px 0 10px;
+        }
+
+        .card p {
+            color: var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================
+           DOWNLOAD PANEL
+        ===================================== */
+
+        .download-panel {
+            padding: 35px;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #17252c,
+                    #0d151c
+                );
+
+            border: 1px solid #44646a;
+
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+
+            gap: 20px;
+        }
+
+        .download-panel p {
+            color: var(--muted);
+        }
+
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        footer {
+            border-top: 1px solid #273641;
+
+            padding: 30px 0 45px;
+
+            color: #82949e;
+
+            font-size: 12px;
+
+            letter-spacing: 1px;
+        }
+
+        a:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 4px;
+        }
+
+
+        /* =====================================
+           MOBILE RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 720px) {
+
+            .hero {
+                min-height: 520px;
+
+                padding: 55px 0;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .download-panel {
+                padding: 25px;
+            }
+
+        }
+
+
+        /* =====================================
+           ACCESSIBILITY
+        ===================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .btn {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="shell">
+
+        <!-- =====================================
+             HEADER
+        ===================================== -->
+
+        <header>
+
+            <div class="brand">
+
+                PROJECT
+
+                <span>
+                    HELIX
+                </span>
+
+                3D
+
+            </div>
+
+
+            <nav>
+
+                <a href="#about">
+                    ABOUT
+                </a>
+
+                <a href="#genre">
+                    GAME
+                </a>
+
+                <a href="https://1drv.ms/u/c/e48c9789b3726519/IQCKhJ6vINOVRoh3UP-VlYN6AVXWQ71t2yHEG79owDhhCJ8?e=c6hjYd">
+                    DOWNLOAD
+                </a>
+
+            </nav>
+
+        </header>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ===================================== -->
+
+        <main>
+
+            <!-- =====================================
+                 HERO SECTION
+            ===================================== -->
+
+            <section
+                class="hero"
+                aria-labelledby="title"
+            >
+
+                <div class="hero-inner">
+
+                    <div class="eyebrow">
+                        AN INDEPENDENT 3D GAME PROJECT
+                    </div>
+
+
+                    <h1 id="title">
+
+                        PROJECT<br>
+
+                        HELIX
+
+                        <span>
+                            3D
+                        </span>
+
+                    </h1>
+
+
+                    <p class="subtitle">
+
+                        Μπες σε έναν σκοτεινό κόσμο
+                        επιστημονικής φαντασίας,
+                        όπου η εξερεύνηση,
+                        ο κίνδυνος και το άγνωστο
+                        συναντιούνται.
+
+                    </p>
+
+
+                    <!-- GAME GENRES -->
+
+                    <div class="genres">
+
+                        SCI-FI
+
+                        <b>•</b>
+
+                        HORROR
+
+                        <b>•</b>
+
+                        ACTION ADVENTURE
+
+                    </div>
+
+
+                    <!-- DOWNLOAD BUTTONS -->
+
+                    <div class="actions">
+
+                        <a
+                            class="btn"
+                            href="https://1drv.ms/u/c/e48c9789b3726519/IQCKhJ6vINOVRoh3UP-VlYN6AVXWQ71t2yHEG79owDhhCJ8?e=c6hjYd"
+                            download
+                        >
+                            ⬇ DOWNLOAD GAME
+                        </a>
+
+                        <a
+                            class="btn ghost"
+                            href="#about"
+                        >
+                            DISCOVER THE PROJECT
+                        </a>
+
+                    </div>
+
+
+                    <!-- DOWNLOAD INFORMATION -->
+
+                    <p class="micro">
+
+                        Το αρχείο ProjectHelix3D.zip
+                        πρέπει να βρίσκεται στον ίδιο
+                        φάκελο με τη σελίδα.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 ABOUT SECTION
+            ===================================== -->
+
+            <section
+                class="content"
+                id="about"
+            >
+
+                <div class="section-label">
+                    01 / THE PROJECT
+                </div>
+
+
+                <h2>
+                    THE UNKNOWN AWAITS
+                </h2>
+
+
+                <p class="description">
+
+                    Το PROJECT HELIX 3D είναι ένα
+                    ανεξάρτητο παιχνίδι sci-fi horror
+                    και action adventure υπό ανάπτυξη.
+
+                    Η ιστοσελίδα αποτελεί το σημείο
+                    παρουσίασης του project και
+                    διάθεσης των εκδόσεών του.
+
+                </p>
+
+            </section>
+
+
+            <!-- =====================================
+                 GAME EXPERIENCE
+            ===================================== -->
+
+            <section
+                class="content"
+                id="genre"
+            >
+
+                <div class="section-label">
+                    02 / THE EXPERIENCE
+                </div>
+
+
+                <h2>
+                    SCI-FI. HORROR. ADVENTURE.
+                </h2>
+
+
+                <div class="grid">
+
+
+                    <!-- SCI-FI CARD -->
+
+                    <div class="card">
+
+                        <div class="number">
+                            01 / SCI-FI
+                        </div>
+
+                        <h3>
+                            Ένας κόσμος του αύριο
+                        </h3>
+
+                        <p>
+
+                            Μυστηριώδης τεχνολογία
+                            και ατμόσφαιρα
+                            επιστημονικής φαντασίας.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- HORROR CARD -->
+
+                    <div class="card">
+
+                        <div class="number">
+                            02 / HORROR
+                        </div>
+
+                        <h3>
+                            Η ένταση του αγνώστου
+                        </h3>
+
+                        <p>
+
+                            Σκοτεινή αισθητική
+                            και αίσθηση απειλής
+                            σε κάθε ανακάλυψη.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- ACTION ADVENTURE CARD -->
+
+                    <div class="card">
+
+                        <div class="number">
+                            03 / ACTION ADVENTURE
+                        </div>
+
+                        <h3>
+                            Δράση και εξερεύνηση
+                        </h3>
+
+                        <p>
+
+                            Μια εμπειρία που
+                            συνδυάζει περιπέτεια
+                            και δράση.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 DOWNLOAD SECTION
+            ===================================== -->
+
+            <section
+                class="content"
+                id="download"
+            >
+
+                <div class="section-label">
+                    03 / GET THE GAME
+                </div>
+
+
+                <h2>
+                    DOWNLOAD PROJECT HELIX 3D
+                </h2>
+
+
+                <div class="download-panel">
+
+                    <div>
+
+                        <strong>
+                            PROJECT HELIX 3D
+                        </strong>
+
+                        <p>
+
+                            Κατέβασε την έκδοση
+                            του παιχνιδιού σε ZIP.
+
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        class="btn"
+                        href="https://1drv.ms/u/c/e48c9789b3726519/IQCKhJ6vINOVRoh3UP-VlYN6AVXWQ71t2yHEG79owDhhCJ8?e=c6hjYd"
+                        download
+                    >
+                        ⬇ DOWNLOAD ZIP
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =====================================
+             FOOTER
+        ===================================== -->
+
+        <footer>
+
+            © PROJECT HELIX 3D
+
+            • INDEPENDENT SCI-FI HORROR
+            ACTION ADVENTURE
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
