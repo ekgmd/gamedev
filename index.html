@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>PROJECT HELIX 3D | Sci-Fi Horror Action Adventure</title>
+    <title>PROJECT HELIX 3D | Επιστημονική Φαντασία, Τρόμος και Περιπέτεια Δράσης</title>
 
     <style>
 
-        /* GENERAL SETTINGS */
+        /* ΓΕΝΙΚΕΣ ΡΥΘΜΙΣΕΙΣ */
 
         :root {
             color-scheme: dark;
@@ -43,7 +43,7 @@
             padding: 0 24px;
         }
 
-        /* HEADER */
+        /* ΚΕΦΑΛΙΔΑ */
 
         header {
             display: flex;
@@ -73,7 +73,7 @@
 
         nav a {
             font-size: 12px;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             color: #c4d3d7;
             text-decoration: none;
             font-weight: 700;
@@ -83,7 +83,7 @@
             color: var(--cyan);
         }
 
-        /* HERO SECTION */
+        /* ΚΕΝΤΡΙΚΗ ΕΝΟΤΗΤΑ */
 
         .hero {
             min-height: 610px;
@@ -145,10 +145,10 @@
             padding-left: 12px;
             font-size: 12px;
             font-weight: 800;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
         }
 
-        /* MAIN TITLE */
+        /* ΚΕΝΤΡΙΚΟΣ ΤΙΤΛΟΣ */
 
         h1 {
             font-size: clamp(54px, 10vw, 110px);
@@ -171,9 +171,10 @@
 
         .genres {
             font-size: 12px;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             color: #e2e9eb;
             margin: 26px 0 35px;
+            line-height: 2;
         }
 
         .genres span {
@@ -181,7 +182,7 @@
             padding: 0 10px;
         }
 
-        /* DOWNLOAD BUTTONS */
+        /* ΚΟΥΜΠΙΑ ΛΗΨΗΣ */
 
         .buttons {
             display: flex;
@@ -217,7 +218,7 @@
             background: #1b2a32;
         }
 
-        /* CONTENT SECTIONS */
+        /* ΕΝΟΤΗΤΕΣ ΠΕΡΙΕΧΟΜΕΝΟΥ */
 
         .info {
             padding: 75px 0;
@@ -228,7 +229,7 @@
             color: var(--red);
             font-size: 12px;
             font-weight: 800;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
         }
 
         h2 {
@@ -242,7 +243,7 @@
             line-height: 1.9;
         }
 
-        /* GAME CARDS */
+        /* ΚΑΡΤΕΣ ΠΑΙΧΝΙΔΙΟΥ */
 
         .cards {
             display: grid;
@@ -260,7 +261,7 @@
         .card strong {
             color: var(--cyan);
             font-size: 12px;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
         }
 
         .card h3 {
@@ -274,7 +275,7 @@
             line-height: 1.8;
         }
 
-        /* DOWNLOAD PANEL */
+        /* ΠΛΑΙΣΙΟ ΛΗΨΗΣ */
 
         .download-panel {
             background: linear-gradient(
@@ -305,7 +306,7 @@
             margin-top: 20px;
         }
 
-        /* FOOTER */
+        /* ΥΠΟΣΕΛΙΔΟ */
 
         footer {
             border-top: 1px solid var(--line);
@@ -315,13 +316,17 @@
             letter-spacing: 1px;
         }
 
-        /* MOBILE */
+        /* ΠΡΟΣΑΡΜΟΓΗ ΣΕ ΚΙΝΗΤΑ */
 
         @media (max-width: 720px) {
 
             .hero {
                 min-height: 520px;
                 padding: 55px 0;
+            }
+
+            h1 {
+                overflow-wrap: anywhere;
             }
 
             .cards {
@@ -333,6 +338,8 @@
             }
 
         }
+
+        /* ΡΥΘΜΙΣΕΙΣ ΠΡΟΣΒΑΣΙΜΟΤΗΤΑΣ */
 
         @media (prefers-reduced-motion: reduce) {
 
@@ -354,7 +361,7 @@
 
     <div class="container">
 
-        <!-- HEADER -->
+        <!-- ΚΕΦΑΛΙΔΑ -->
 
         <header>
 
@@ -365,15 +372,15 @@
             <nav>
 
                 <a href="#about">
-                    ABOUT
+                    ΣΧΕΤΙΚΑ
                 </a>
 
                 <a href="#experience">
-                    GAME
+                    ΤΟ ΠΑΙΧΝΙΔΙ
                 </a>
 
                 <a href="#download">
-                    DOWNLOAD
+                    ΛΗΨΗ
                 </a>
 
             </nav>
@@ -382,14 +389,14 @@
 
         <main>
 
-            <!-- HERO -->
+            <!-- ΚΕΝΤΡΙΚΗ ΠΑΡΟΥΣΙΑΣΗ -->
 
             <section class="hero">
 
                 <div class="hero-inner">
 
                     <div class="eyebrow">
-                        AN INDEPENDENT 3D GAME PROJECT
+                        ΕΝΑ ΑΝΕΞΑΡΤΗΤΟ ΤΡΙΣΔΙΑΣΤΑΤΟ ΠΑΙΧΝΙΔΙ
                     </div>
 
                     <h1>
@@ -407,30 +414,37 @@
                     </p>
 
                     <div class="genres">
-                        SCI-FI
+
+                        ΕΠΙΣΤΗΜΟΝΙΚΗ ΦΑΝΤΑΣΙΑ
+
                         <span>•</span>
-                        HORROR
+
+                        ΤΡΟΜΟΣ
+
                         <span>•</span>
-                        ACTION ADVENTURE
+
+                        ΠΕΡΙΠΕΤΕΙΑ ΔΡΑΣΗΣ
+
                     </div>
 
-                    <!-- MAIN DOWNLOAD BUTTON -->
+                    <!-- ΚΕΝΤΡΙΚΟ ΚΟΥΜΠΙ ΛΗΨΗΣ -->
 
                     <div class="buttons">
 
                         <a
                             class="button"
                             href="https://1drv.ms/u/c/e48c9789b3726519/IQCKhJ6vINOVRoh3UP-VlYN6AVXWQ71t2yHEG79owDhhCJ8?e=vbawVC"
-                            download
+                            target="_blank"
+                            rel="noopener noreferrer"
                         >
-                            ⬇ DOWNLOAD GAME
+                            ⬇ ΚΑΤΕΒΑΣΕ ΤΟ ΠΑΙΧΝΙΔΙ
                         </a>
 
                         <a
                             class="button alt"
                             href="#about"
                         >
-                            DISCOVER MORE
+                            ΜΑΘΕ ΠΕΡΙΣΣΟΤΕΡΑ
                         </a>
 
                     </div>
@@ -439,51 +453,52 @@
 
             </section>
 
-            <!-- ABOUT -->
+            <!-- ΣΧΕΤΙΚΑ ΜΕ ΤΟ ΠΑΙΧΝΙΔΙ -->
 
             <section class="info" id="about">
 
                 <div class="label">
-                    01 / ABOUT
+                    01 / ΣΧΕΤΙΚΑ ΜΕ ΤΟ ΠΑΙΧΝΙΔΙ
                 </div>
 
                 <h2>
-                    THE UNKNOWN AWAITS
+                    ΤΟ ΑΓΝΩΣΤΟ ΣΕ ΠΕΡΙΜΕΝΕΙ
                 </h2>
 
                 <p class="copy">
                     Το PROJECT HELIX 3D είναι ένα
-                    ανεξάρτητο παιχνίδι Sci-Fi,
-                    Horror και Action Adventure
-                    υπό ανάπτυξη.
+                    ανεξάρτητο τρισδιάστατο παιχνίδι
+                    επιστημονικής φαντασίας,
+                    τρόμου και περιπέτειας δράσης,
+                    το οποίο βρίσκεται υπό ανάπτυξη.
 
-                    Αυτή είναι η σελίδα
+                    Αυτή είναι η επίσημη σελίδα
                     παρουσίασης και λήψης
-                    του project.
+                    του παιχνιδιού.
                 </p>
 
             </section>
 
-            <!-- GAME EXPERIENCE -->
+            <!-- Η ΕΜΠΕΙΡΙΑ ΤΟΥ ΠΑΙΧΝΙΔΙΟΥ -->
 
             <section class="info" id="experience">
 
                 <div class="label">
-                    02 / THE EXPERIENCE
+                    02 / Η ΕΜΠΕΙΡΙΑ
                 </div>
 
                 <h2>
-                    THREE WORLDS. ONE EXPERIENCE.
+                    ΤΡΕΙΣ ΚΟΣΜΟΙ. ΜΙΑ ΕΜΠΕΙΡΙΑ.
                 </h2>
 
                 <div class="cards">
 
-                    <!-- SCI-FI -->
+                    <!-- ΕΠΙΣΤΗΜΟΝΙΚΗ ΦΑΝΤΑΣΙΑ -->
 
                     <article class="card">
 
                         <strong>
-                            01 / SCI-FI
+                            01 / ΕΠΙΣΤΗΜΟΝΙΚΗ ΦΑΝΤΑΣΙΑ
                         </strong>
 
                         <h3>
@@ -492,38 +507,40 @@
 
                         <p>
                             Μια ατμόσφαιρα
-                            επιστημονικής φαντασίας
-                            γεμάτη ερωτήματα.
+                            επιστημονικής φαντασίας,
+                            γεμάτη αναπάντητα
+                            ερωτήματα και μυστήρια.
                         </p>
 
                     </article>
 
-                    <!-- HORROR -->
+                    <!-- ΤΡΟΜΟΣ -->
 
                     <article class="card">
 
                         <strong>
-                            02 / HORROR
+                            02 / ΤΡΟΜΟΣ
                         </strong>
 
                         <h3>
-                            Φόβος του αγνώστου
+                            Ο φόβος του αγνώστου
                         </h3>
 
                         <p>
-                            Σκοτεινό περιβάλλον,
+                            Σκοτεινά περιβάλλοντα,
                             αγωνία και απρόβλεπτες
-                            ανακαλύψεις.
+                            ανακαλύψεις δημιουργούν
+                            μια έντονη ατμόσφαιρα.
                         </p>
 
                     </article>
 
-                    <!-- ACTION ADVENTURE -->
+                    <!-- ΠΕΡΙΠΕΤΕΙΑ ΔΡΑΣΗΣ -->
 
                     <article class="card">
 
                         <strong>
-                            03 / ACTION ADVENTURE
+                            03 / ΠΕΡΙΠΕΤΕΙΑ ΔΡΑΣΗΣ
                         </strong>
 
                         <h3>
@@ -532,8 +549,9 @@
 
                         <p>
                             Μια περιπέτεια που
-                            συνδυάζει εξερεύνηση
-                            και ένταση.
+                            συνδυάζει την εξερεύνηση,
+                            τη δράση και την ένταση
+                            σε έναν μυστηριώδη κόσμο.
                         </p>
 
                     </article>
@@ -542,16 +560,16 @@
 
             </section>
 
-            <!-- DOWNLOAD SECTION -->
+            <!-- ΕΝΟΤΗΤΑ ΛΗΨΗΣ -->
 
             <section class="info" id="download">
 
                 <div class="label">
-                    03 / DOWNLOAD
+                    03 / ΛΗΨΗ ΠΑΙΧΝΙΔΙΟΥ
                 </div>
 
                 <h2>
-                    GET PROJECT HELIX 3D
+                    ΚΑΤΕΒΑΣΕ ΤΟ PROJECT HELIX 3D
                 </h2>
 
                 <div class="download-panel">
@@ -563,41 +581,41 @@
                         </strong>
 
                         <p>
-                            Κατέβασε το αρχείο ZIP
-                            του παιχνιδιού.
+                            Κατέβασε το παιχνίδι
+                            και ξεκίνησε την περιπέτειά σου.
                         </p>
 
                     </div>
 
-                    <!-- SECOND DOWNLOAD BUTTON -->
+                    <!-- ΔΕΥΤΕΡΟ ΚΟΥΜΠΙ ΛΗΨΗΣ -->
 
                     <a
                         class="button"
                         href="https://1drv.ms/u/c/e48c9789b3726519/IQCKhJ6vINOVRoh3UP-VlYN6AVXWQ71t2yHEG79owDhhCJ8?e=vbawVC"
-                        download
+                        target="_blank"
+                        rel="noopener noreferrer"
                     >
-                        ⬇ DOWNLOAD ZIP
+                        ⬇ ΛΗΨΗ ΠΑΙΧΝΙΔΙΟΥ
                     </a>
 
                 </div>
 
                 <p class="hint">
-                    Το αρχείο ProjectHelix3D.zip
-                    πρέπει να βρίσκεται στον ίδιο
-                    φάκελο με την ιστοσελίδα
-                    ή να χρησιμοποιείται σύνδεσμος
-                    GitHub Releases.
+                    Η λήψη πραγματοποιείται μέσω
+                    του Microsoft OneDrive.
                 </p>
 
             </section>
 
         </main>
 
-        <!-- FOOTER -->
+        <!-- ΥΠΟΣΕΛΙΔΟ -->
 
         <footer>
             © PROJECT HELIX 3D
-            • SCI-FI / HORROR / ACTION ADVENTURE
+            • ΕΠΙΣΤΗΜΟΝΙΚΗ ΦΑΝΤΑΣΙΑ
+            • ΤΡΟΜΟΣ
+            • ΠΕΡΙΠΕΤΕΙΑ ΔΡΑΣΗΣ
         </footer>
 
     </div>
